@@ -1,0 +1,19 @@
+   Number of cells:               1159
+     BUFG                            1
+     CARRY4                         27
+     FDRE                          339
+     FDSE                            6
+     IBUF                           10
+     INV                            36
+     LUT1                           14
+     LUT2                           88
+     LUT3                          128
+     LUT4                           63
+     LUT5                          111
+     LUT6                          212
+     MUXF7                          55
+     MUXF8                           6
+     OBUF                           46
+     RAM256X1S                      16
+     RAMB18E1                        1
+

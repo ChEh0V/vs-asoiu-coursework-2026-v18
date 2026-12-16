@@ -1,0 +1,21 @@
+
+12. Printing statistics.
+
+=== fpga_top ===
+
+   Number of wires:                580
+   Number of wire bits:           3064
+   Number of public wires:         580
+   Number of public wire bits:    3064
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               1306
+     SB_CARRY                      107
+     SB_DFF                          7
+     SB_DFFESR                     251
+     SB_DFFESS                       6
+     SB_DFFSR                       65
+     SB_LUT4                       865
+     SB_RAM40_4K                     5
+

@@ -1,0 +1,13 @@
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:  1103/ 7680    14%
+Info: 	        ICESTORM_RAM:     5/   32    15%
+Info: 	               SB_IO:    56/  256    21%
+Info: 	               SB_GB:     8/    8   100%
+Info: 	        ICESTORM_PLL:     0/    2     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 1005 cells, random placement wirelen = 33286.
+Info:     at initial placer iter 0, wirelen = 1529
+Info:     at initial placer iter 1, wirelen = 1581
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 73.53 MHz (PASS at 50.00 MHz)

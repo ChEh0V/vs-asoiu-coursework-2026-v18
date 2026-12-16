@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.pyc
+sim_build/
+results.xml
+*.vcd
+synth/out/*.json
+synth/out/*.asc
+synth/out/*.log
+!synth/out/nextpnr.log

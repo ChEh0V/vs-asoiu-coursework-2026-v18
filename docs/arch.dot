@@ -1,0 +1,66 @@
+// arch.dot — блок-схема SoC TTT-16 (dot -Tpng docs/arch.dot -o docs/img/arch.png)
+digraph soc {
+    graph [rankdir=LR, fontname="DejaVu Sans", fontsize=13, bgcolor="white", nodesep=0.35, ranksep=0.55,
+           label="SoC TTT-16 (soc_top.v)", labelloc=t, fontsize=18];
+    node  [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=12, fillcolor="#eef3fb", color="#1f4e9a"];
+    edge  [fontname="DejaVu Sans", fontsize=10, color="#444444"];
+
+    subgraph cluster_cpu {
+        label="cpu_core.v — ядро"; style="rounded,dashed"; color="#1f4e9a"; fontsize=14;
+        cu   [label="Control Unit\n(control_unit.v)\nКА: FETCH → DECODE →\nEXEC → MEM → WB / HALT", fillcolor="#fff4d6", color="#b7791f"];
+        pc   [label="Program Counter\n(program_counter.v)\n10 бит"];
+        ir   [label="IR\n(выход ROM)"];
+        rf   [label="Register File\n(register_file.v)\n8 × 16, R0 = 0\n2 чтения, 1 запись"];
+        ab   [label="A, B, IMM\nрегистры операндов"];
+        alu  [label="ALU (alu.v)\nADD SUB AND OR XOR\nNOT SHL SHR, флаги ZNCV"];
+        win  [label="WIN_DETECT\n(win_detect.v)\n8 линий за 1 такт", fillcolor="#e3f6e8", color="#1a7f37"];
+        cmp  [label="компаратор\nветвлений\n==, < (знак.)"];
+        aout [label="ALUOut"];
+        wbm  [label="мультиплексор\nзаписи WB", shape=trapezium];
+    }
+
+    subgraph cluster_mem {
+        label="memory_top.v"; style="rounded,dashed"; color="#1f4e9a"; fontsize=14;
+        rom [label="ROM команд\n1024 × 16\nсинхронное чтение"];
+        dec [label="дешифратор\nадреса", shape=diamond, fillcolor="#ffffff"];
+        ram [label="RAM данных\n256 × 16\n0x0000–0x00FF"];
+    }
+
+    subgraph cluster_io {
+        label="mmio.v — периферия 0xFF00–0xFFFF"; style="rounded,dashed"; color="#1a7f37"; fontsize=14;
+        btn  [label="BTN_LVL / BTN_EVT\nкнопки, захват фронтов"];
+        tick [label="TICK / TICK_DIV\nтаймер, CYCLES"];
+        out  [label="MOTOR, LEDS, SEG\nGRID_R, GRID_G"];
+    }
+
+    kbd  [label="Клавиатура ПК\n(pygame)", shape=component, fillcolor="#f5f5f5", color="#666666"];
+    scr  [label="Окно pygame:\nматрица 3×3, LED,\nмотор, счёт", shape=component, fillcolor="#f5f5f5", color="#666666"];
+
+    pc  -> rom  [label="адрес"];
+    rom -> ir;
+    ir  -> cu   [label="opcode, funct"];
+    ir  -> rf   [label="rd, rs1, rs2"];
+    rf  -> ab;
+    ab  -> alu;
+    ab  -> win  [label="A = X, B = O"];
+    ab  -> cmp;
+    cmp -> cu   [label="eq, lt"];
+    alu -> aout;
+    win -> aout;
+    aout -> dec [label="адрес данных"];
+    ab  -> dec  [label="данные SW"];
+    dec -> ram;
+    dec -> btn; dec -> tick; dec -> out;
+    ram -> wbm  [label="LW"];
+    btn -> wbm; tick -> wbm;
+    aout -> wbm;
+    wbm -> rf   [label="запись rd / R7"];
+    ab  -> pc   [label="JR", style=dashed];
+    ir  -> pc   [label="JMP / BEQ…", style=dashed];
+    cu  -> pc   [label="inc / load", style=dotted, color="#b7791f"];
+    cu  -> rf   [label="we", style=dotted, color="#b7791f"];
+    cu  -> dec  [label="re / we", style=dotted, color="#b7791f"];
+
+    kbd -> btn  [label="cocotb\nbuttons[7:0]", color="#1a7f37"];
+    out -> scr  [label="cocotb", color="#1a7f37"];
+}
