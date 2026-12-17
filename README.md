@@ -4,7 +4,7 @@
 
 [![Проверка TTT-16](https://github.com/ChEh0V/vs-asoiu-coursework-2026-v18/actions/workflows/test.yml/badge.svg)](https://github.com/ChEh0V/vs-asoiu-coursework-2026-v18/actions/workflows/test.yml)
 
-[РПЗ в PDF](report/РПЗ_Чехович_18.pdf) · [РПЗ в Word](report/РПЗ_Чехович_18.docx) · [Презентация](report/Презентация_Чехович.pdf) · [Схема А3](docs/TTT-16-A3.pdf) · [Результаты тестов](docs/TESTS.md)
+[РПЗ в PDF](report/РПЗ_Чехович_18.pdf) · [РПЗ в Word](report/РПЗ_Чехович_18.docx) · [Презентация в PowerPoint](report/TTT-16.pptx) · [Презентация в PDF](report/Презентация_Чехович.pdf) · [Схема А3](docs/TTT-16-A3.pdf) · [Результаты тестов](docs/TESTS.md)
 
 В одной системе работают три прошивки. Для каждой ассемблер формирует образы ROM и RAM. Во время игры Python передаёт нажатия в симулятор и рисует состояние портов. Правила игры выполняет процессор TTT-16.
 
