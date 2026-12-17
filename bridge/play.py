@@ -57,7 +57,8 @@ def main():
     results = runner.test(
         hdl_toplevel="bridge_top", test_module=module, test_dir=ROOT / "bridge",
         build_dir=BUILD / "sim_bridge", extra_env=env,
-        plusargs=[f"+rom={BUILD / prog}.rom.hex", f"+ram={BUILD / prog}.ram.hex"],
+        # Icarus rejects non-ASCII characters in $readmemh filenames.
+        plusargs=[f"+rom=../build/{prog}.rom.hex", f"+ram=../build/{prog}.ram.hex"],
     )
     if mode == "test":
         from cocotb_tools.runner import get_results
