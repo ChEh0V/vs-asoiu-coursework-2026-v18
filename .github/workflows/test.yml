@@ -1,5 +1,11 @@
 name: TTT-16 verification
-on: [push, workflow_dispatch]
+on:
+  workflow_dispatch:
+  push:
+    paths-ignore:
+      - 'report/**'
+      - 'docs/**'
+      - 'README.md'
 jobs:
   simulation:
     runs-on: ubuntu-24.04
@@ -9,11 +15,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install cocotb==2.0.1 pygame==2.6.1
+      - run: pip install cocotb==2.0.1 pygame==2.6.1 matplotlib
       - run: make test
+      - run: make waves
       - uses: actions/upload-artifact@v4
         with:
           name: simulation-results
           path: |
             bridge/results.xml
             docs/img/bridge*.png
+            build/*.vcd
+            docs/img/wave*.png

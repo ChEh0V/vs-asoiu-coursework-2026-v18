@@ -78,7 +78,7 @@ waves: $(B)/tb_prime.vvp $(B)/tb_stepper.vvp $(B)/tb_ttt.vvp asm
 
 # ---------------- Синтез ----------------
 synth: asm
-	cd synth && ./run_synth.sh
+	sh synth/run_synth.sh
 
 clean:
 	rm -rf $(B) synth/out results.xml
